@@ -1,0 +1,42 @@
+USR BUILDERS - POSTGRESQL SETUP
+
+1. Install PostgreSQL and make sure its service is running.
+2. Open pgAdmin or SQL Shell (psql).
+3. Create the database:
+   CREATE DATABASE usr_builders_db;
+4. Open this project folder in VS Code.
+5. Open src/main/resources/application.properties.
+6. If your PostgreSQL password is not "postgres", change the default in:
+   spring.datasource.password=${DB_PASSWORD:postgres}
+   Or set DB_PASSWORD as an environment variable.
+7. Run in the backend terminal:
+   .\mvnw.cmd spring-boot:run
+
+The application creates these tables automatically:
+- projects
+- enquiries
+- admin_users
+
+The first run inserts three sample projects and an admin account if they do not already exist.
+
+Admin login:
+Username: admin
+Password: Elevanta@123
+
+Admin API:
+GET    http://localhost:8080/api/admin/projects
+POST   http://localhost:8080/api/admin/projects
+PUT    http://localhost:8080/api/admin/projects/{id}
+DELETE http://localhost:8080/api/admin/projects/{id}
+
+Public projects API:
+GET http://localhost:8080/api/projects
+
+Enquiries:
+POST http://localhost:8080/api/enquiries (public)
+GET  http://localhost:8080/api/enquiries (admin authentication required)
+
+IMPORTANT:
+- Change the default admin password before public deployment.
+- For deployment, set DB_URL, DB_USERNAME, DB_PASSWORD and PORT in the hosting provider.
+- This backend ZIP is based on the backend ZIP supplied for this request. The frontend ZIP was not included, so frontend integration and the exact public Projects page fetch call have not been verified.
