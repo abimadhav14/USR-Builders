@@ -1,14 +1,10 @@
 
-import About from "./About";
-import Services from "./Services";
-import Projects from "./Projects";
-import EnquiryForm from "../components/EnquiryForm";
+import { Link } from "react-router-dom";
 
 function Home() {
   return (
-    <main>
+    <main className="home-page">
 
-      {/* HOME SECTION */}
       <section className="hero" id="home">
         <div className="hero-content">
 
@@ -29,52 +25,30 @@ function Home() {
           </p>
 
           <div className="hero-buttons">
-            <a href="#projects" className="btn btn-primary">
+            <a href="/projects" className="btn btn-primary">
               Explore Projects
             </a>
 
-            <a href="#contact" className="btn btn-secondary">
+            <a href="/contact" className="btn btn-secondary">
               Contact Us
             </a>
           </div>
 
-          <div className="hero-highlights">
-            <span>⌂ Residential Projects</span>
-            <span>✓ Quality Workmanship</span>
-            <span>◆ Renovation Work</span>
+          <div className="home-admin-login">
+            <Link to="/admin" className="admin-login-btn">
+              Admin Login
+            </Link>
           </div>
 
         </div>
       </section>
 
-      {/* VISION SECTION */}
-      <section className="vision-section" id="about">
-        <p className="section-label">OUR VISION</p>
-
-        <h2>Building Spaces. Creating Possibilities.</h2>
-
-        <p>
-          At USR Builders, we believe every building tells a story.
-          We provide residential construction, building renovation,
-          and civil engineering services. Our focus is on quality
-          workmanship, attention to detail, on-time delivery,
-          and customer satisfaction.
-        </p>
-      </section>
-
-      {/* ABOUT */}
-      <About />
-
-      {/* SERVICES */}
-      <section id="services">
-        <Services />
-      </section>
-
-      {/* PROJECTS */}
-      <Projects />
-
-      {/* CUSTOMER ENQUIRY FORM */}
-      <EnquiryForm />
+      {/* HIGHLIGHTS BEFORE FOOTER */}
+      <div className="home-bottom-highlights">
+        <span>⌂ Residential Projects</span>
+        <span>✓ Quality Workmanship</span>
+        <span>◆ Renovation Work</span>
+      </div>
 
     </main>
   );

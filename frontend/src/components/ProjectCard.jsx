@@ -1,6 +1,5 @@
 
 import { useState } from "react";
-import { Link } from "react-router-dom";
 
 function ProjectCard({ project }) {
   const [imageError, setImageError] = useState(false);
@@ -17,13 +16,11 @@ function ProjectCard({ project }) {
           <img
             src={project.image}
             alt={project.title}
-            loading="lazy"
             onError={() => setImageError(true)}
           />
         ) : (
-          <div className="project-image-fallback">
-            <span>USR BUILDERS</span>
-            <p>Project Image Unavailable</p>
+          <div className="project-image-placeholder">
+            USR Builders
           </div>
         )}
 
@@ -33,22 +30,19 @@ function ProjectCard({ project }) {
       </div>
 
       <div className="project-info">
+
+        <h3>{project.title}</h3>
+
         <p className="project-location">
           {project.location}
         </p>
 
-        <h3>{project.title}</h3>
+        {project.description && (
+          <p className="project-description">
+            {project.description}
+          </p>
+        )}
 
-        <p className="project-description">
-          {project.description}
-        </p>
-
-        <Link
-          to={`/projects/${project.id}`}
-          className="project-details-btn"
-        >
-          View Details →
-        </Link>
       </div>
 
     </div>
