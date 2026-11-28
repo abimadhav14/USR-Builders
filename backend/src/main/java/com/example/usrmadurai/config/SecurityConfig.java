@@ -1,6 +1,8 @@
+
 package com.example.usrmadurai.config;
 
 import java.util.List;
+
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
@@ -16,10 +18,12 @@ import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
+
 import com.example.usrmadurai.repository.AdminUserRepository;
 
 @Configuration
 public class SecurityConfig {
+
     @Bean
     public PasswordEncoder passwordEncoder() {
         return PasswordEncoderFactories.createDelegatingPasswordEncoder();
@@ -32,33 +36,87 @@ public class SecurityConfig {
                 .password(admin.getPassword())
                 .roles(admin.getRole())
                 .build())
-            .orElseThrow(() -> new UsernameNotFoundException("Admin user not found"));
+            .orElseThrow(() ->
+                new UsernameNotFoundException("Admin user not found"));
     }
 
     @Bean
-    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
-        http.cors(Customizer.withDefaults())
+    public SecurityFilterChain securityFilterChain(HttpSecurity http)
+            throws Exception {
+
+        http
+            .cors(Customizer.withDefaults())
+
             .csrf(csrf -> csrf.disable())
-            .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+
+            .sessionManagement(session ->
+                session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+
             .authorizeHttpRequests(auth -> auth
+
+                // Allow browser CORS preflight requests
                 .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
-                .requestMatchers("/api/health", "/api/enquiries/test", "/error").permitAll()
-                .requestMatchers(HttpMethod.POST, "/api/enquiries").permitAll()
-                .requestMatchers(HttpMethod.GET, "/api/projects").permitAll()
-                .anyRequest().authenticated())
+
+                // Public endpoints
+                .requestMatchers(
+                    "/api/health",
+                    "/api/enquiries/test",
+                    "/error"
+                ).permitAll()
+
+                .requestMatchers(
+                    HttpMethod.POST,
+                    "/api/enquiries"
+                ).permitAll()
+
+                .requestMatchers(
+                    HttpMethod.GET,
+                    "/api/projects"
+                ).permitAll()
+
+                // Other endpoints require authentication
+                .anyRequest().authenticated()
+            )
+
             .httpBasic(Customizer.withDefaults());
+
         return http.build();
     }
 
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
+
         CorsConfiguration config = new CorsConfiguration();
-        config.setAllowedOrigins(List.of("http://localhost:5173"));
-        config.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
-        config.setAllowedHeaders(List.of("Authorization", "Content-Type"));
+
+        // Allow local development and deployed Vercel frontends
+        config.setAllowedOrigins(List.of(
+            "http://localhost:5173",
+            "https://frontend-gkx7tmyjf-abimadhav14.vercel.app",
+            "https://frontend-silk-iota-94.vercel.app",
+            "https://frontend-4romromit-abimadhav14.vercel.app"
+        ));
+
+        config.setAllowedMethods(List.of(
+            "GET",
+            "POST",
+            "PUT",
+            "DELETE",
+            "OPTIONS"
+        ));
+
+        config.setAllowedHeaders(List.of(
+            "Authorization",
+            "Content-Type",
+            "Accept"
+        ));
+
         config.setAllowCredentials(false);
-        UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
+
+        UrlBasedCorsConfigurationSource source =
+            new UrlBasedCorsConfigurationSource();
+
         source.registerCorsConfiguration("/**", config);
+
         return source;
     }
 }
