@@ -74,7 +74,7 @@ public class SecurityConfig {
                     "/api/projects"
                 ).permitAll()
 
-                // Other endpoints require authentication
+                // All other endpoints require authentication
                 .anyRequest().authenticated()
             )
 
@@ -88,14 +88,16 @@ public class SecurityConfig {
 
         CorsConfiguration config = new CorsConfiguration();
 
-        // Allow local development and deployed Vercel frontends
+        // Allowed frontend origins
         config.setAllowedOrigins(List.of(
             "http://localhost:5173",
             "https://frontend-gkx7tmyjf-abimadhav14.vercel.app",
             "https://frontend-silk-iota-94.vercel.app",
-            "https://frontend-4romromit-abimadhav14.vercel.app"
+            "https://frontend-4romromit-abimadhav14.vercel.app",
+            "https://frontend-hvjgqy9kv-abimadhav14.vercel.app"
         ));
 
+        // Allowed HTTP methods
         config.setAllowedMethods(List.of(
             "GET",
             "POST",
@@ -104,6 +106,7 @@ public class SecurityConfig {
             "OPTIONS"
         ));
 
+        // Allowed request headers
         config.setAllowedHeaders(List.of(
             "Authorization",
             "Content-Type",
